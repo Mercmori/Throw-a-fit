@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>THROW A FIT.</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111;color:#f5f5f5;font-family:Arial,sans-serif;padding:20px;max-width:650px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #383838;padding-bottom:18px}
+h1{font-size:27px;font-weight:1000;letter-spacing:-1.5px;margin:0}
+h2{font-size:21px}
+.small{font-size:10px;letter-spacing:2px;color:#999}
+.section{margin-top:25px}
+#outfit{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;background:#1c1c1c;padding:12px;border-radius:14px;min-height:110px}
+.piece{background:#292929;border-radius:10px;padding:15px;text-align:center;position:relative}
+.piece .emoji{font-size:48px}
+.piece small{display:block;color:#bbb;margin-top:5px}
+.remove{position:absolute;right:5px;top:4px;background:none;border:0;color:white;font-size:18px}
+button{cursor:pointer;border:1px solid #444;background:#252525;color:white;border-radius:9px;padding:12px;font-weight:bold}
+button:active{opacity:.7}
+.actions{display:flex;gap:8px;margin-top:12px}
+.actions button{flex:1}
+.primary{background:#f5f2eb;color:#111;border-color:#f5f2eb}
+.categories{display:flex;gap:7px;overflow-x:auto;margin:15px 0}
+.cat{border-radius:30px;white-space:nowrap;padding:10px 15px;font-size:11px}
+.cat.active{background:#f5f2eb;color:#111}
+#card{background:#222;border:1px solid #444;border-radius:16px;overflow:hidden;touch-action:pan-y;user-select:none}
+#art{height:270px;display:flex;align-items:center;justify-content:center;position:relative;background:linear-gradient(145deg,#414141,#202020)}
+#emoji{font-size:115px;filter:drop-shadow(0 12px 8px #0008)}
+#name{font-size:21px;font-weight:900;margin:0}
+#detail{color:#aaa;font-size:12px;margin-top:7px}
+.cardinfo{padding:16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#add{background:#f5f2eb;color:#111}
+.hint{text-align:center;color:#999;font-size:11px;margin:12px}
+.saved{border:1px solid #444;border-radius:12px;padding:13px;margin:8px 0}
+.saved button{margin-top:8px}
+#saved{margin-bottom:40px}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <div class="small">YOUR PERSONAL STYLE APP</div>
+  <h1>THROW A FIT.</h1>
+ </div>
+ <div class="small">EST. 2026</div>
+</header>
+
+<section class="section">
+ <div class="small">01 / YOUR OUTFIT</div>
+ <h2>Build your look.</h2>
+ <div id="outfit"><p style="color:#999">Your outfit is empty. Start swiping!</p></div>
+ <div class="actions">
+  <button onclick="clearLook()">CLEAR</button>
+  <button class="primary" onclick="saveLook()">♡ SAVE OUTFIT</button>
+ </div>
+</section>
+
+<section class="section">
+ <div class="small">02 / THE COLLECTION</div>
+ <h2>Find your pieces.</h2>
+ <div class="categories" id="categories"></div>
+ <div id="card">
+  <div id="art">
+   <div class="small" style="position:absolute;top:15px;left:15px">THROW A FIT SELECT</div>
+   <div id="emoji">👕</div>
+   <div class="small" style="position:absolute;bottom:12px;right:15px" id="number">01</div>
+  </div>
+  <div class="cardinfo">
+   <div>
+    <p id="name">Oversized Tee</p>
+    <div id="detail">Washed black · Boxy fit</div>
+   </div>
+   <button id="add" onclick="addPiece()">ADD ↑</button>
+  </div>
+ </div>
+ <div class="hint">← PREVIOUS &nbsp; · &nbsp; NEXT → &nbsp; · &nbsp; SWIPE UP TO ADD ↑</div>
+ <div class="actions">
+  <button onclick="previous()">← LEFT</button>
+  <button onclick="next()">RIGHT →</button>
+ </div>
+</section>
+
+<section class="section" id="saved">
+ <div class="small">03 / YOUR COLLECTION</div>
+ <h2>Saved fits.</h2>
+ <div id="savedList"></div>
+</section>
+
+<script>
+const clothes={
+Tops:[
+['Oversized Heavy Tee','👕','Washed black · Boxy fit'],
+['Graphic Street Tee','👕','White · Graphic print'],
+['Essential Hoodie','🥼','Grey · Relaxed fit'],
+['Vintage Jersey','👕','Red · Oversized']
+],
+Bottoms:[
+['Baggy Denim','👖','Vintage blue · Loose fit'],
+['Cargo Pants','👖','Olive · Utility'],
+['Wide Leg Trousers','👖','Charcoal · Relaxed'],
+['Washed Black Denim','👖','Black · Straight fit']
+],
+Shoes:[
+['Retro Sneakers','👟','White · Classic'],
+['Chunky Trainers','👟','Grey · Statement'],
+['Street High Tops','👟','Black · Canvas'],
+['Skate Shoes','👟','Black and white']
+],
+Outerwear:[
+['Boxy Bomber','🧥','Black · Cropped'],
+['Denim Jacket','🧥','Blue · Vintage'],
+['Puffer Jacket','🧥','Olive · Oversized'],
+['Track Jacket','🥼','Black · Sport']
+],
+Accessories:[
+['Classic Beanie','🧢','Black · Ribbed'],
+['Street Cap','🧢','Grey · Washed'],
+['Crossbody Bag','🎒','Black · Utility'],
+['Silver Chain','⛓️','Silver · Minimal']
+]
+};
+
+let category='Tops',index=0,outfit=[];
+let saved=JSON.parse(localStorage.getItem('throwAFitSaved')||'[]');
+
+function renderCategories(){
+ document.getElementById('categories').innerHTML=
+ Object.keys(clothes).map(c=>
+ `<button class="cat ${c===category?'active':''}" onclick="changeCategory('${c}')">${c.toUpperCase()}</button>`
+ ).join('');
+}
+function renderCard(){
+ const item=clothes[category][index];
+ document.getElementById('emoji').textContent=item[1];
+ document.getElementById('name').textContent=item[0];
+ document.getElementById('detail').textContent=item[2];
+ document.getElementById('number').textContent=
+ String(index+1).padStart(2,'0')+' / 04';
+ renderCategories();
+}
+function changeCategory(c){category=c;index=0;renderCard()}
+function next(){index=(index+1)%clothes[category].length;renderCard()}
+function previous(){index=(index-1+clothes[category].length)%clothes[category].length;renderCard()}
+function addPiece(){
+ const item=clothes[category][index];
+ if(outfit.length>=5){alert('Your outfit is full!');return}
+ if(outfit.some(p=>p[0]===item[0])){next();return}
+ outfit.push({name:item[0],emoji:item[1],category});
+ renderOutfit();next();
+}
+function renderOutfit(){
+ const box=document.getElementById('outfit');
+ if(!outfit.length){box.innerHTML='<p style="color:#999">Your outfit is empty. Start swiping!</p>';return}
+ box.innerHTML=outfit.map((p,i)=>`
+ <div class="piece">
+ <button class="remove" onclick="removePiece(${i})">×</button>
+ <div class="emoji">${p.emoji}</div>
+ <strong>${p.name}</strong>
+ <small>${p.category}</small>
+ </div>`).join('');
+}
+function removePiece(i){outfit.splice(i,1);renderOutfit()}
+function clearLook(){outfit=[];renderOutfit()}
+function saveLook(){
+ if(!outfit.length){alert('Add clothes to your outfit first!');return}
+ const name=prompt('Name your outfit:','My new fit');
+ if(!name)return;
+ saved.unshift({name,pieces:[...outfit]});
+ localStorage.setItem('throwAFitSaved',JSON.stringify(saved));
+ outfit=[];renderOutfit();renderSaved();
+}
+function renderSaved(){
+ const box=document.getElementById('savedList');
+ if(!saved.length){box.innerHTML='<p style="color:#999">Your saved outfits will appear here.</p>';return}
+ box.innerHTML=saved.map((s,i)=>`
+ <div class="saved">
+ <strong>${escapeHTML(s.name)}</strong>
+ <div style="font-size:30px;margin:8px 0">${s.pieces.map(p=>p.emoji).join(' ')}</div>
+ <div class="small">${s.pieces.length} PIECES</div>
+ <button onclick="loadLook(${i})">LOAD OUTFIT</button>
+ <button onclick="deleteLook(${i})">DELETE</button>
+ </div>`).join('');
+}
+function loadLook(i){outfit=saved[i].pieces.map(p=>({...p}));renderOutfit();window.scrollTo({top:0,behavior:'smooth'})}
+function deleteLook(i){saved.splice(i,1);localStorage.setItem('throwAFitSaved',JSON.stringify(saved));renderSaved()}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+const card=document.getElementById('card');
+let startX=0,startY=0;
+card.addEventListener('touchstart',e=>{
+ startX=e.changedTouches[0].screenX;
+ startY=e.changedTouches[0].screenY;
+},{passive:true});
+card.addEventListener('touchend',e=>{
+ const dx=e.changedTouches[0].screenX-startX;
+ const dy=e.changedTouches[0].screenY-startY;
+ if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)){
+  if(dx>0)next();else previous();
+ }else if(dy < -55){addPiece()}
+},{passive:true});
+renderCategories();renderCard();renderOutfit();renderSaved();
+</script>
+</body>
+</html>
