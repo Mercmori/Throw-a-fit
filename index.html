@@ -6,41 +6,243 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111111">
 <title>THROW A FIT.</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#111;color:#f5f5f5;font-family:Arial,sans-serif;padding:20px;max-width:650px;margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #383838;padding-bottom:18px}
-h1{font-size:27px;font-weight:1000;letter-spacing:-1.5px;margin:0}
+
+body{
+ margin:0;
+ background:#111;
+ color:#f5f5f5;
+ font-family:Arial,sans-serif;
+ padding:20px;
+ max-width:750px;
+ margin:auto;
+}
+
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #383838;
+ padding-bottom:18px;
+}
+
+h1{
+ font-size:27px;
+ font-weight:1000;
+ letter-spacing:-1.5px;
+ margin:0;
+}
+
 h2{font-size:21px}
-.small{font-size:10px;letter-spacing:2px;color:#999}
+
+.small{
+ font-size:10px;
+ letter-spacing:2px;
+ color:#999;
+}
+
 .section{margin-top:25px}
-#outfit{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;background:#1c1c1c;padding:12px;border-radius:14px;min-height:110px}
-.piece{background:#292929;border-radius:10px;padding:15px;text-align:center;position:relative}
-.piece .emoji{font-size:48px}
-.piece small{display:block;color:#bbb;margin-top:5px}
-.remove{position:absolute;right:5px;top:4px;background:none;border:0;color:white;font-size:18px}
-button{cursor:pointer;border:1px solid #444;background:#252525;color:white;border-radius:9px;padding:12px;font-weight:bold}
+
+button{
+ cursor:pointer;
+ border:1px solid #444;
+ background:#252525;
+ color:white;
+ border-radius:9px;
+ padding:12px;
+ font-weight:bold;
+}
+
 button:active{opacity:.7}
-.actions{display:flex;gap:8px;margin-top:12px}
+
+.primary{
+ background:#f5f2eb;
+ color:#111;
+ border-color:#f5f2eb;
+}
+
+.actions{
+ display:flex;
+ gap:8px;
+ margin-top:12px;
+}
+
 .actions button{flex:1}
-.primary{background:#f5f2eb;color:#111;border-color:#f5f2eb}
-.categories{display:flex;gap:7px;overflow-x:auto;margin:15px 0}
-.cat{border-radius:30px;white-space:nowrap;padding:10px 15px;font-size:11px}
-.cat.active{background:#f5f2eb;color:#111}
-#card{background:#222;border:1px solid #444;border-radius:16px;overflow:hidden;touch-action:pan-y;user-select:none}
-#art{height:270px;display:flex;align-items:center;justify-content:center;position:relative;background:linear-gradient(145deg,#414141,#202020)}
-#emoji{font-size:115px;filter:drop-shadow(0 12px 8px #0008)}
-#name{font-size:21px;font-weight:900;margin:0}
-#detail{color:#aaa;font-size:12px;margin-top:7px}
-.cardinfo{padding:16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-#add{background:#f5f2eb;color:#111}
-.hint{text-align:center;color:#999;font-size:11px;margin:12px}
-.saved{border:1px solid #444;border-radius:12px;padding:13px;margin:8px 0}
-.saved button{margin-top:8px}
+
+#outfit{
+ display:flex;
+ flex-direction:column;
+ gap:10px;
+ background:#1c1c1c;
+ padding:12px;
+ border-radius:14px;
+ min-height:110px;
+}
+
+.outfit-piece{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ background:#292929;
+ padding:10px;
+ border-radius:10px;
+}
+
+.outfit-piece img{
+ width:75px;
+ height:85px;
+ object-fit:contain;
+ background:#202020;
+ border-radius:7px;
+}
+
+.outfit-piece button{
+ margin-left:auto;
+}
+
+.category-section{
+ margin-top:28px;
+}
+
+.category-heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:12px;
+}
+
+.category-heading h2{
+ margin:0;
+}
+
+.slider{
+ display:flex;
+ gap:12px;
+ overflow-x:auto;
+ scroll-snap-type:x mandatory;
+ padding-bottom:12px;
+ scrollbar-width:thin;
+ scrollbar-color:#555 #222;
+}
+
+.clothing-card{
+ flex:0 0 165px;
+ background:#222;
+ border:1px solid #383838;
+ border-radius:13px;
+ overflow:hidden;
+ scroll-snap-align:start;
+}
+
+.image-area{
+ height:185px;
+ background:#292929;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ position:relative;
+}
+
+.image-area img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+}
+
+.upload-label{
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ width:100%;
+ height:100%;
+ cursor:pointer;
+ color:#aaa;
+ font-size:11px;
+ letter-spacing:1px;
+ gap:10px;
+}
+
+.upload-label span{
+ font-size:32px;
+ font-weight:200;
+}
+
+.upload-label:hover{color:white}
+
+.image-input{display:none}
+
+.card-info{
+ padding:12px;
+}
+
+.card-info strong{
+ display:block;
+ font-size:13px;
+ min-height:32px;
+}
+
+.card-info small{
+ display:block;
+ color:#999;
+ font-size:10px;
+ margin:5px 0 10px;
+}
+
+.card-info button{
+ width:100%;
+ font-size:10px;
+ padding:10px 5px;
+}
+
+.card-info button.selected{
+ background:#f5f2eb;
+ color:#111;
+}
+
+.saved{
+ border:1px solid #444;
+ border-radius:12px;
+ padding:13px;
+ margin:8px 0;
+}
+
+.saved img{
+ width:55px;
+ height:65px;
+ object-fit:contain;
+ background:#292929;
+ border-radius:6px;
+}
+
+.saved-images{
+ display:flex;
+ gap:7px;
+ margin:10px 0;
+}
+
+.saved button{margin:4px 4px 0 0}
+
 #saved{margin-bottom:40px}
+
+.empty{
+ color:#999;
+ font-size:12px;
+}
+
+.hint{
+ text-align:center;
+ color:#999;
+ font-size:10px;
+ margin-top:10px;
+}
 </style>
 </head>
+
 <body>
+
 <header>
  <div>
   <div class="small">YOUR PERSONAL STYLE APP</div>
@@ -49,40 +251,33 @@ button:active{opacity:.7}
  <div class="small">EST. 2026</div>
 </header>
 
+<!-- OUTFIT BUILDER -->
+
 <section class="section">
  <div class="small">01 / YOUR OUTFIT</div>
  <h2>Build your look.</h2>
- <div id="outfit"><p style="color:#999">Your outfit is empty. Start swiping!</p></div>
+
+ <div id="outfit">
+  <p class="empty">Your outfit is empty. Start adding pieces.</p>
+ </div>
+
  <div class="actions">
   <button onclick="clearLook()">CLEAR</button>
-  <button class="primary" onclick="saveLook()">♡ SAVE OUTFIT</button>
+  <button class="primary" onclick="saveLook()">SAVE OUTFIT</button>
  </div>
 </section>
+
+<!-- CLOTHING COLLECTION -->
 
 <section class="section">
  <div class="small">02 / THE COLLECTION</div>
  <h2>Find your pieces.</h2>
- <div class="categories" id="categories"></div>
- <div id="card">
-  <div id="art">
-   <div class="small" style="position:absolute;top:15px;left:15px">THROW A FIT SELECT</div>
-   <div id="emoji">👕</div>
-   <div class="small" style="position:absolute;bottom:12px;right:15px" id="number">01</div>
-  </div>
-  <div class="cardinfo">
-   <div>
-    <p id="name">Oversized Tee</p>
-    <div id="detail">Washed black · Boxy fit</div>
-   </div>
-   <button id="add" onclick="addPiece()">ADD ↑</button>
-  </div>
- </div>
- <div class="hint">← PREVIOUS &nbsp; · &nbsp; NEXT → &nbsp; · &nbsp; SWIPE UP TO ADD ↑</div>
- <div class="actions">
-  <button onclick="previous()">← LEFT</button>
-  <button onclick="next()">RIGHT →</button>
- </div>
+
+ <div id="collection"></div>
+ <div class="hint">SWIPE LEFT OR RIGHT TO EXPLORE</div>
 </section>
+
+<!-- SAVED OUTFITS -->
 
 <section class="section" id="saved">
  <div class="small">03 / YOUR COLLECTION</div>
@@ -91,118 +286,387 @@ button:active{opacity:.7}
 </section>
 
 <script>
-const clothes={
-Tops:[
-['Oversized Heavy Tee','👕','Washed black · Boxy fit'],
-['Graphic Street Tee','👕','White · Graphic print'],
-['Essential Hoodie','🥼','Grey · Relaxed fit'],
-['Vintage Jersey','👕','Red · Oversized']
-],
-Bottoms:[
-['Baggy Denim','👖','Vintage blue · Loose fit'],
-['Cargo Pants','👖','Olive · Utility'],
-['Wide Leg Trousers','👖','Charcoal · Relaxed'],
-['Washed Black Denim','👖','Black · Straight fit']
-],
-Shoes:[
-['Retro Sneakers','👟','White · Classic'],
-['Chunky Trainers','👟','Grey · Statement'],
-['Street High Tops','👟','Black · Canvas'],
-['Skate Shoes','👟','Black and white']
-],
-Outerwear:[
-['Boxy Bomber','🧥','Black · Cropped'],
-['Denim Jacket','🧥','Blue · Vintage'],
-['Puffer Jacket','🧥','Olive · Oversized'],
-['Track Jacket','🥼','Black · Sport']
-],
-Accessories:[
-['Classic Beanie','🧢','Black · Ribbed'],
-['Street Cap','🧢','Grey · Washed'],
-['Crossbody Bag','🎒','Black · Utility'],
-['Silver Chain','⛓️','Silver · Minimal']
-]
+
+const categories = {
+ Hats:[
+  "Baseball Cap",
+  "Beanie",
+  "Bucket Hat",
+  "Trucker Hat"
+ ],
+ Tops:[
+  "Oversized Heavy Tee",
+  "Graphic Street Tee",
+  "Essential Hoodie",
+  "Vintage Jersey"
+ ],
+ Bottoms:[
+  "Baggy Denim",
+  "Cargo Pants",
+  "Wide Leg Trousers",
+  "Washed Black Denim"
+ ],
+ Shoes:[
+  "Retro Sneakers",
+  "Chunky Trainers",
+  "Street High Tops",
+  "Skate Shoes"
+ ]
 };
 
-let category='Tops',index=0,outfit=[];
-let saved=JSON.parse(localStorage.getItem('throwAFitSaved')||'[]');
+let clothes={};
+let outfit=[];
+let saved=[];
 
-function renderCategories(){
- document.getElementById('categories').innerHTML=
- Object.keys(clothes).map(c=>
- `<button class="cat ${c===category?'active':''}" onclick="changeCategory('${c}')">${c.toUpperCase()}</button>`
- ).join('');
+try{
+ clothes=JSON.parse(localStorage.getItem("throwAFitClothes")||"{}");
+ saved=JSON.parse(localStorage.getItem("throwAFitSaved")||"[]");
+}catch(e){
+ clothes={};
+ saved=[];
 }
-function renderCard(){
- const item=clothes[category][index];
- document.getElementById('emoji').textContent=item[1];
- document.getElementById('name').textContent=item[0];
- document.getElementById('detail').textContent=item[2];
- document.getElementById('number').textContent=
- String(index+1).padStart(2,'0')+' / 04';
- renderCategories();
+
+// Give every clothing item a permanent ID.
+
+Object.keys(categories).forEach(category=>{
+ categories[category].forEach((name,index)=>{
+  const id=category+"-"+index;
+
+  if(!clothes[id]){
+   clothes[id]={
+    name:name,
+    category:category,
+    image:""
+   };
+  }
+ });
+});
+
+function persistClothes(){
+ localStorage.setItem("throwAFitClothes",JSON.stringify(clothes));
 }
-function changeCategory(c){category=c;index=0;renderCard()}
-function next(){index=(index+1)%clothes[category].length;renderCard()}
-function previous(){index=(index-1+clothes[category].length)%clothes[category].length;renderCard()}
-function addPiece(){
- const item=clothes[category][index];
- if(outfit.length>=5){alert('Your outfit is full!');return}
- if(outfit.some(p=>p[0]===item[0])){next();return}
- outfit.push({name:item[0],emoji:item[1],category});
- renderOutfit();next();
+
+function persistSaved(){
+ localStorage.setItem("throwAFitSaved",JSON.stringify(saved));
 }
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ }[c]));
+}
+
+// RENDER COLLECTION
+
+function renderCollection(){
+
+ const container=document.getElementById("collection");
+
+ container.innerHTML=Object.keys(categories).map(category=>`
+
+  <div class="category-section">
+
+   <div class="category-heading">
+    <h2>${category}</h2>
+    <div class="small">SWIPE TO EXPLORE</div>
+   </div>
+
+   <div class="slider">
+
+    ${categories[category].map((name,index)=>{
+
+     const id=category+"-"+index;
+     const item=clothes[id];
+     const selected=outfit.some(p=>p.id===id);
+
+     return `
+
+      <div class="clothing-card">
+
+       <div class="image-area">
+
+        ${item.image
+         ? `<img src="${item.image}" alt="${escapeHTML(name)}">`
+         : `
+          <label class="upload-label">
+           <span>+</span>
+           ADD IMAGE
+           <input
+            class="image-input"
+            type="file"
+            accept="image/*"
+            onchange="uploadImage('${id}',this)"
+           >
+          </label>
+         `
+        }
+
+       </div>
+
+       <div class="card-info">
+
+        <strong>${escapeHTML(name)}</strong>
+        <small>${category.toUpperCase()}</small>
+
+        ${item.image
+         ? `
+          <label class="upload-label" style="height:auto;padding:8px;background:#333;border-radius:7px;margin-bottom:7px">
+           CHANGE IMAGE
+           <input
+            class="image-input"
+            type="file"
+            accept="image/*"
+            onchange="uploadImage('${id}',this)"
+           >
+          </label>
+         `
+         : ""
+        }
+
+        <button
+         class="${selected?'selected':''}"
+         onclick="togglePiece('${id}')"
+        >
+         ${selected?'ADDED':'ADD TO FIT'}
+        </button>
+
+       </div>
+
+      </div>
+
+     `;
+
+    }).join("")}
+
+   </div>
+
+  </div>
+
+ `).join("");
+
+}
+
+// IMAGE UPLOAD
+
+function uploadImage(id,input){
+
+ const file=input.files[0];
+
+ if(!file)return;
+
+ if(!file.type.startsWith("image/")){
+  alert("Please select an image.");
+  return;
+ }
+
+ if(file.size>3*1024*1024){
+  alert("Please choose an image under 3MB.");
+  return;
+ }
+
+ const reader=new FileReader();
+
+ reader.onload=function(e){
+
+  clothes[id].image=e.target.result;
+
+  try{
+   persistClothes();
+   renderCollection();
+  }catch(error){
+   alert("Storage is full. Try a smaller image.");
+  }
+
+ };
+
+ reader.readAsDataURL(file);
+
+}
+
+// ADD OR REMOVE CLOTHING
+
+function togglePiece(id){
+
+ const item=clothes[id];
+
+ if(!item.image){
+  alert("Add an image to this clothing item first!");
+  return;
+ }
+
+ const existing=outfit.findIndex(p=>p.id===id);
+
+ if(existing!==-1){
+  outfit.splice(existing,1);
+ }else{
+
+  if(outfit.length>=4){
+   alert("Your outfit is full!");
+   return;
+  }
+
+  outfit.push({
+   id:id,
+   name:item.name,
+   category:item.category,
+   image:item.image
+  });
+
+ }
+
+ renderOutfit();
+ renderCollection();
+
+}
+
+// OUTFIT DISPLAY
+
 function renderOutfit(){
- const box=document.getElementById('outfit');
- if(!outfit.length){box.innerHTML='<p style="color:#999">Your outfit is empty. Start swiping!</p>';return}
- box.innerHTML=outfit.map((p,i)=>`
- <div class="piece">
- <button class="remove" onclick="removePiece(${i})">×</button>
- <div class="emoji">${p.emoji}</div>
- <strong>${p.name}</strong>
- <small>${p.category}</small>
- </div>`).join('');
-}
-function removePiece(i){outfit.splice(i,1);renderOutfit()}
-function clearLook(){outfit=[];renderOutfit()}
-function saveLook(){
- if(!outfit.length){alert('Add clothes to your outfit first!');return}
- const name=prompt('Name your outfit:','My new fit');
- if(!name)return;
- saved.unshift({name,pieces:[...outfit]});
- localStorage.setItem('throwAFitSaved',JSON.stringify(saved));
- outfit=[];renderOutfit();renderSaved();
-}
-function renderSaved(){
- const box=document.getElementById('savedList');
- if(!saved.length){box.innerHTML='<p style="color:#999">Your saved outfits will appear here.</p>';return}
- box.innerHTML=saved.map((s,i)=>`
- <div class="saved">
- <strong>${escapeHTML(s.name)}</strong>
- <div style="font-size:30px;margin:8px 0">${s.pieces.map(p=>p.emoji).join(' ')}</div>
- <div class="small">${s.pieces.length} PIECES</div>
- <button onclick="loadLook(${i})">LOAD OUTFIT</button>
- <button onclick="deleteLook(${i})">DELETE</button>
- </div>`).join('');
-}
-function loadLook(i){outfit=saved[i].pieces.map(p=>({...p}));renderOutfit();window.scrollTo({top:0,behavior:'smooth'})}
-function deleteLook(i){saved.splice(i,1);localStorage.setItem('throwAFitSaved',JSON.stringify(saved));renderSaved()}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
-const card=document.getElementById('card');
-let startX=0,startY=0;
-card.addEventListener('touchstart',e=>{
- startX=e.changedTouches[0].screenX;
- startY=e.changedTouches[0].screenY;
-},{passive:true});
-card.addEventListener('touchend',e=>{
- const dx=e.changedTouches[0].screenX-startX;
- const dy=e.changedTouches[0].screenY-startY;
- if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)){
-  if(dx>0)next();else previous();
- }else if(dy < -55){addPiece()}
-},{passive:true});
-renderCategories();renderCard();renderOutfit();renderSaved();
+ const box=document.getElementById("outfit");
+
+ if(!outfit.length){
+  box.innerHTML='<p class="empty">Your outfit is empty. Start adding pieces.</p>';
+  return;
+ }
+
+ const order=["Hats","Tops","Bottoms","Shoes"];
+
+ outfit.sort((a,b)=>order.indexOf(a.category)-order.indexOf(b.category));
+
+ box.innerHTML=outfit.map((item,i)=>`
+
+  <div class="outfit-piece">
+
+   <img src="${item.image}" alt="${escapeHTML(item.name)}">
+
+   <div>
+    <strong>${escapeHTML(item.name)}</strong>
+    <div class="small">${item.category.toUpperCase()}</div>
+   </div>
+
+   <button onclick="removePiece('${item.id}')">REMOVE</button>
+
+  </div>
+
+ `).join("");
+
+}
+
+function removePiece(id){
+ outfit=outfit.filter(p=>p.id!==id);
+ renderOutfit();
+ renderCollection();
+}
+
+function clearLook(){
+ outfit=[];
+ renderOutfit();
+ renderCollection();
+}
+
+// SAVE OUTFIT
+
+function saveLook(){
+
+ if(!outfit.length){
+  alert("Add clothes to your outfit first!");
+  return;
+ }
+
+ const name=prompt("Name your outfit:","My new fit");
+
+ if(!name)return;
+
+ saved.unshift({
+  name:name,
+  pieces:outfit.map(p=>({...p}))
+ });
+
+ try{
+  persistSaved();
+  outfit=[];
+  renderOutfit();
+  renderCollection();
+  renderSaved();
+ }catch(e){
+  alert("Storage is full. Try using smaller images.");
+ }
+
+}
+
+// LOAD AND DELETE OUTFITS
+
+function renderSaved(){
+
+ const box=document.getElementById("savedList");
+
+ if(!saved.length){
+  box.innerHTML='<p class="empty">Your saved outfits will appear here.</p>';
+  return;
+ }
+
+ box.innerHTML=saved.map((s,i)=>`
+
+  <div class="saved">
+
+   <strong>${escapeHTML(s.name)}</strong>
+
+   <div class="saved-images">
+
+    ${s.pieces.map(p=>`
+     <img src="${p.image}" alt="${escapeHTML(p.name)}">
+    `).join("")}
+
+   </div>
+
+   <div class="small">
+    ${s.pieces.length} PIECES
+   </div>
+
+   <button onclick="loadLook(${i})">LOAD OUTFIT</button>
+   <button onclick="deleteLook(${i})">DELETE</button>
+
+  </div>
+
+ `).join("");
+
+}
+
+function loadLook(i){
+
+ outfit=saved[i].pieces.map(p=>({...p}));
+
+ renderOutfit();
+ renderCollection();
+
+ window.scrollTo({
+  top:0,
+  behavior:"smooth"
+ });
+
+}
+
+function deleteLook(i){
+
+ saved.splice(i,1);
+
+ persistSaved();
+ renderSaved();
+
+}
+
+// INITIALIZE
+
+renderCollection();
+renderOutfit();
+renderSaved();
+
 </script>
+
 </body>
 </html>
